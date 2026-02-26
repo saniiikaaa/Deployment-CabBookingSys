@@ -1,0 +1,47 @@
+package com.rideMgmt.service;
+
+import com.rideMgmt.model.Ride;
+import com.rideMgmt.repository.RideRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class RideService {
+
+    @Autowired
+    private RideRepository rideRepository;
+
+    public Ride createRide(Ride ride) {
+        return rideRepository.save(ride);
+    }
+
+    public List<Ride> getAllRides() {
+        return rideRepository.findAll();
+    }
+
+    public Ride getRideById(Long id) {
+        return rideRepository.findById(id).orElse(null);
+    }
+
+    public Ride updateRide(Long id, Ride rideDetails) {
+        Ride ride = getRideById(id);
+        if (ride != null) {
+            ride.setCustomerId(rideDetails.getCustomerId());
+            ride.setDriverId(rideDetails.getDriverId());
+            ride.setPickupLocation(rideDetails.getPickupLocation());
+            ride.setDropLocation(rideDetails.getDropLocation());
+            ride.setStatus(rideDetails.getStatus());
+            ride.setFare(rideDetails.getFare());
+            ride.setStartTime(rideDetails.getStartTime());
+            ride.setEndTime(rideDetails.getEndTime());
+            return rideRepository.save(ride);
+        }
+        return null;
+    }
+
+    public void deleteRide(Long id) {
+        rideRepository.deleteById(id);
+    }
+}

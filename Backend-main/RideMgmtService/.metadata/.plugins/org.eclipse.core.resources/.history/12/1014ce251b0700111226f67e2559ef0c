@@ -1,0 +1,57 @@
+package com.rideMgmt.controller;
+
+import com.rideMgmt.dto.CreateRideRequest;
+import com.rideMgmt.model.Ride;
+import com.rideMgmt.service.RideService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/rides")
+public class RideController {
+
+    private final RideService rideService;
+    public RideController(RideService rideService) {
+        this.rideService = rideService;
+    }
+
+    // Create ride from JSON body: { "userId": 5, "pickup": "...", "dropoff": "..." }
+    @PostMapping
+    public ResponseEntity<Ride> createRide(@RequestBody CreateRideRequest req) {
+        Ride newRide = rideService.createRide(req);
+        return ResponseEntity.status(HttpStatus.CREATED).body(newRide);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Ride>> getAllRides() {
+        return ResponseEntity.ok(rideService.getAllRides());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Ride> getRideById(@PathVariable Long id) {
+        Ride ride = rideService.getRideById(id);
+        return (ride != null) ? ResponseEntity.ok(ride) : ResponseEntity.notFound().build();
+    }
+
+    // This matches the call your UserService makes: GET /rides/user/{userId}
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<Ride>> getRidesByUser(@PathVariable Long userId) {
+        List<Ride> rides = rideService.getRidesByUserId(userId);
+        return ResponseEntity.ok(rides);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Ride> updateRide(@PathVariable Long id, @RequestBody Ride rideDetails) {
+        Ride updatedRide = rideService.updateRide(id, rideDetails);
+        return (updatedRide != null) ? ResponseEntity.ok(updatedRide) : ResponseEntity.notFound().build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteRide(@PathVariable Long id) {
+        rideService.deleteRide(id);
+        return ResponseEntity.noContent().build();
+    }
+}

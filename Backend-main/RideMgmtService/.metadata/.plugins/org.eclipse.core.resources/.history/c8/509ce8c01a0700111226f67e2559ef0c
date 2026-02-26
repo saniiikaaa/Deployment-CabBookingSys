@@ -1,0 +1,67 @@
+package com.rideMgmt.service;
+
+import com.rideMgmt.dto.CreateRideRequest;
+import com.rideMgmt.model.Ride;
+import com.rideMgmt.repository.RideRepository;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+public class RideService {
+
+    private final RideRepository rideRepository;
+
+    public RideService(RideRepository rideRepository) {
+        this.rideRepository = rideRepository;
+    }
+
+    // Create from JSON request body
+    public Ride createRide(CreateRideRequest req) {
+        Ride ride = new Ride();
+        // Your Ride has String customerId/driverId; convert userId to String
+        ride.setCustomerId(String.valueOf(req.getUserId()));
+        ride.setDriverId(null); // not assigned yet
+        ride.setPickupLocation(req.getPickup());
+        ride.setDropLocation(req.getDropoff());
+        ride.setStatus("REQUESTED"); // initial status
+        ride.setFare(null);          // fare not calculated yet
+        ride.setStartTime(LocalDateTime.now());
+        ride.setEndTime(null);
+        return rideRepository.save(ride);
+    }
+
+    public List<Ride> getAllRides() {
+        return rideRepository.findAll();
+    }
+
+    public Ride getRideById(Long id) {
+        return rideRepository.findById(id).orElse(null);
+    }
+
+    // Fetch rides for a particular user (customerId)
+    public List<Ride> getRidesByUserId(Long userId) {
+        return rideRepository.findByCustomerId(String.valueOf(userId));
+    }
+
+    public Ride updateRide(Long id, Ride rideDetails) {
+        Ride ride = getRideById(id);
+        if (ride != null) {
+            ride.setCustomerId(rideDetails.getCustomerId());
+            ride.setDriverId(rideDetails.getDriverId());
+            ride.setPickupLocation(rideDetails.getPickupLocation());
+            ride.setDropLocation(rideDetails.getDropLocation());
+            ride.setStatus(rideDetails.getStatus());
+            ride.setFare(rideDetails.getFare());
+            ride.setStartTime(rideDetails.getStartTime());
+            ride.setEndTime(rideDetails.getEndTime());
+            return rideRepository.save(ride);
+        }
+        return null;
+    }
+
+    public void deleteRide(Long id) {
+        rideRepository.deleteById(id);
+    }
+}

@@ -1,0 +1,58 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: ride-service     # must match what User Service calls: http://ride-service/...
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/cab_booking?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+kafka:
+  topics:
+    ride-created: ride-created-topic
+    ride-updated: ride-updated-topic
+    ride-cancelled: ride-cancelled-topic
+    driver-assigned: driver-assigned-topic
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    # the following default to true for clients; added for clarity
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+routing-service:
+  url: http://localhost:8098
+fare-service:
+  url: http://localhost:8085
+cab:
+  availability:
+    service:
+      url: http://localhost:8084
+payment:
+  service:
+    url: http://localhost:8086

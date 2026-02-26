@@ -1,0 +1,16 @@
+
+spring:
+  application:
+    name: EurekaServerApplication
+
+server:
+  port: 8761
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+  server:
+    peer-node-read-timeout-ms: 30000
+    peer-node-connect-timeout-ms: 10000
+    enable-self-preservation: true

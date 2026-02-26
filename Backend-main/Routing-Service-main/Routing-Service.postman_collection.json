@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "Routing Service API",
+    "description": "API collection for Routing Service with Haversine-based route calculation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "routing-service"
+  },
+  "item": [
+    {
+      "name": "Routes",
+      "item": [
+        {
+          "name": "Calculate Route",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rideId\": \"RIDE-12345\",\n  \"pickupLatitude\": 28.7041,\n  \"pickupLongitude\": 77.1025,\n  \"pickupAddress\": \"Connaught Place, New Delhi\",\n  \"dropoffLatitude\": 28.5355,\n  \"dropoffLongitude\": 77.3910,\n  \"dropoffAddress\": \"Noida Sector 18\",\n  \"rideType\": \"ECONOMY\",\n  \"avoidTolls\": false,\n  \"avoidHighways\": false,\n  \"preferredRoute\": \"FASTEST\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/routes/calculate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "routes", "calculate"]
+            },
+            "description": "Calculate optimal route between pickup and dropoff locations using Haversine algorithm"
+          },
+          "response": []
+        },
+        {
+          "name": "Calculate Route - Mumbai to Pune",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rideId\": \"RIDE-002\",\n  \"pickupLatitude\": 19.0760,\n  \"pickupLongitude\": 72.8777,\n  \"pickupAddress\": \"Mumbai Central\",\n  \"dropoffLatitude\": 18.5204,\n  \"dropoffLongitude\": 73.8567,\n  \"dropoffAddress\": \"Pune Station\",\n  \"rideType\": \"PREMIUM\",\n  \"avoidTolls\": true,\n  \"avoidHighways\": false,\n  \"preferredRoute\": \"SAFEST\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/routes/calculate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "routes", "calculate"]
+            },
+            "description": "Example: Calculate route from Mumbai to Pune with toll avoidance"
+          },
+          "response": []
+        },
+        {
+          "name": "Calculate Route - Bangalore to Mysore",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rideId\": \"RIDE-003\",\n  \"pickupLatitude\": 12.9716,\n  \"pickupLongitude\": 77.5946,\n  \"pickupAddress\": \"Bangalore\",\n  \"dropoffLatitude\": 12.2958,\n  \"dropoffLongitude\": 76.6394,\n  \"dropoffAddress\": \"Mysore\",\n  \"rideType\": \"ECONOMY\",\n  \"preferredRoute\": \"FASTEST\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/routes/calculate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "routes", "calculate"]
+            },
+            "description": "Example: Calculate route from Bangalore to Mysore"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Route Real-time",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/routes/rides/{{ride_id}}/update",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "routes", "rides", "{{ride_id}}", "update"]
+            },
+            "description": "Update route with real-time traffic data and recalculate ETA"
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/routes/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "routes", "health"]
+            },
+            "description": "Simple health check endpoint"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Actuator",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/actuator/health",
+              "host": ["{{base_url}}"],
+              "path": ["actuator", "health"]
+            },
+            "description": "Spring Boot Actuator health endpoint with detailed component status"
+          },
+          "response": []
+        },
+        {
+          "name": "Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/actuator/info",
+              "host": ["{{base_url}}"],
+              "path": ["actuator", "info"]
+            },
+            "description": "Application information endpoint"
+          },
+          "response": []
+        },
+        {
+          "name": "Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/actuator/metrics",
+              "host": ["{{base_url}}"],
+              "path": ["actuator", "metrics"]
+            },
+            "description": "List all available metrics"
+          },
+          "response": []
+        },
+        {
+          "name": "Metrics - HTTP Requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/actuator/metrics/http.server.requests",
+              "host": ["{{base_url}}"],
+              "path": ["actuator", "metrics", "http.server.requests"]
+            },
+            "description": "Get HTTP server request metrics"
+          },
+          "response": []
+        },
+        {
+          "name": "Metrics - JVM Memory",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/actuator/metrics/jvm.memory.used",
+              "host": ["{{base_url}}"],
+              "path": ["actuator", "metrics", "jvm.memory.used"]
+            },
+            "description": "Get JVM memory usage metrics"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8098",
+      "type": "string"
+    },
+    {
+      "key": "ride_id",
+      "value": "RIDE-12345",
+      "type": "string"
+    }
+  ]
+}

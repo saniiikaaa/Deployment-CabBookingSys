@@ -1,0 +1,11 @@
+target/
+.mvn/
+*.iml
+.idea/
+.settings/
+.classpath
+.project
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

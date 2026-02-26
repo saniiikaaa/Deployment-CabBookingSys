@@ -1,0 +1,55 @@
+package com.rideMgmt.controller;
+
+import com.rideMgmt.model.Ride;
+import com.rideMgmt.service.RideService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/rides")
+public class RideController {
+
+    @Autowired
+    private RideService rideService;
+
+    @PostMapping
+    public ResponseEntity<Ride> createRide(@RequestBody Ride ride) {
+        Ride newRide = rideService.createRide(ride);
+        return ResponseEntity.ok(newRide);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Ride>> getAllRides() {
+        List<Ride> rides = rideService.getAllRides();
+        return ResponseEntity.ok(rides);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Ride> getRideById(@PathVariable Long id) {
+        Ride ride = rideService.getRideById(id);
+        if (ride != null) {
+            return ResponseEntity.ok(ride);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Ride> updateRide(@PathVariable Long id, @RequestBody Ride rideDetails) {
+        Ride updatedRide = rideService.updateRide(id, rideDetails);
+        if (updatedRide != null) {
+            return ResponseEntity.ok(updatedRide);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteRide(@PathVariable Long id) {
+        rideService.deleteRide(id);
+        return ResponseEntity.noContent().build();
+    }
+}
